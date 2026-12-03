@@ -26,6 +26,21 @@ const captions = {
   20: ['No, you’re the pie man', 'Hairy pie love'],
   21: ['The humble pie', 'Bringing joy since before colour TV'],
   22: ['Jump up, jump up and eat pie', 'We have a winner'],
+  23: ['Pie Night', 'Is my night'],
+  24: ['Big Boss Man', 'Pie your eyes out'],
+  25: ['Mama. Just killed a man', 'Put a pie against his head'],
+  27: ['I stayed up all night', 'To get lucky pie'],
+  34: ['Family Guy', 'Family for Pie'],
+  35: ['Come into my kitchen', 'And will show you my pie'],
+  36: ["we've been expecting you", 'Live and let pie'],
+  37: ['Pie me to the moon', 'I want to pie'],
+  38: ['Hot in the kitchen', 'The stakes are pie'],
+  40: ['15 pies please', 'and one for my friend'],
+  41: ['Oh danny boy', 'The pies the pies are calling me'],
+  42: ['Pies to rock', 'and roll for'],
+  43: ['I live to serve', 'hot tasty pie'],
+  44: ['All killer', 'And tasty filler'],
+  45: ['Fork you pie', "I won't do what you tell me"],
 };
 
 const numberOf = (path) => Number(path.match(/pie-night-(\d+)\.webp$/)[1]);
