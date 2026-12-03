@@ -30,10 +30,10 @@ export default function Socials() {
               <h2 className="display">Instagram</h2>
             </div>
             <div className="socials__embed socials__embed--insta">
-              <InstagramEmbed url={site.instagram} width="100%" captioned />
+              <InstagramEmbed url={site.instagramFeaturedPost} width="100%" captioned />
             </div>
             <a className="btn btn--small" href={site.instagram} target="_blank" rel="noreferrer">
-              Open Instagram
+              Follow {site.instagramHandle}
             </a>
           </Reveal>
 

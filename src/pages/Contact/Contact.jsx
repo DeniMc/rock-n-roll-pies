@@ -67,7 +67,7 @@ export default function Contact() {
               <li>
                 <FaInstagram aria-hidden="true" />
                 <a href={site.instagram} target="_blank" rel="noreferrer">
-                  Rock &apos;n&apos; Roll Pies on Instagram
+                  {site.instagramHandle}
                 </a>
               </li>
             </ul>

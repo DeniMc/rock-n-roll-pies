@@ -7,7 +7,10 @@ export const site = {
   phoneHref: 'tel:+4915903717563',
   email: 'rocknrollpies@outlook.com',
   formspreeEndpoint: 'https://formspree.io/f/xpzgzbyy',
-  instagram: 'https://www.instagram.com/p/C7BeFkwt2Iy/',
+  instagram: 'https://www.instagram.com/rocknrollpiekitchen/',
+  instagramHandle: '@rocknrollpiekitchen',
+  // Embeds only work for individual posts, so the Follow us page shows this one
+  instagramFeaturedPost: 'https://www.instagram.com/p/C7BeFkwt2Iy/',
   spotifyPlaylist: 'https://open.spotify.com/playlist/0KBB79Rkb36LDne0LPJaYJ',
   spotifyEmbed:
     'https://open.spotify.com/embed/playlist/0KBB79Rkb36LDne0LPJaYJ?utm_source=generator&theme=0',
