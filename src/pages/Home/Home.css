@@ -1,0 +1,132 @@
+/* ---------- Menu ---------- */
+.home-menu {
+  background:
+    radial-gradient(50% 40% at 100% 0%, rgb(255 79 110 / 0.18), transparent 70%),
+    radial-gradient(40% 30% at 0% 60%, rgb(63 214 217 / 0.1), transparent 70%);
+}
+
+.home-menu__head {
+  margin-bottom: clamp(3rem, 6vw, 5rem);
+}
+
+.home-menu__head .lede {
+  margin-top: 1.25rem;
+}
+
+.home-menu__grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
+  gap: clamp(2.5rem, 4vw, 3.5rem) clamp(1.75rem, 3vw, 2.5rem);
+  list-style: none;
+  padding: 0;
+}
+
+/* ---------- Next gig ---------- */
+.home-gig {
+  padding-top: 0;
+}
+
+.home-gig__more {
+  margin-top: 2rem;
+  text-align: right;
+}
+
+.home-gig__more a {
+  font-family: var(--font-display);
+  font-size: var(--step-1);
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  text-decoration: none;
+  color: var(--cyan);
+}
+
+.home-gig__more a:hover {
+  color: var(--paper);
+}
+
+/* ---------- Story ---------- */
+.home-story__grid {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.home-story__img {
+  position: relative;
+}
+
+.home-story__img img {
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  border: 3px solid var(--paper);
+  box-shadow: 14px 14px 0 var(--pink);
+  transform: rotate(-2deg);
+}
+
+.home-story__text .lede {
+  margin-block: 1.5rem 2.25rem;
+}
+
+@media (max-width: 860px) {
+  .home-story__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+/* ---------- Gallery teaser ---------- */
+.home-gallery {
+  padding-top: 0;
+}
+
+.home-gallery__head {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  flex-wrap: wrap;
+  gap: 1.5rem;
+  margin-bottom: 2.5rem;
+}
+
+.home-gallery__strip {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 1rem;
+}
+
+.home-gallery__item:nth-child(even) {
+  margin-top: 2.5rem;
+}
+
+.home-gallery__item a {
+  display: block;
+  overflow: hidden;
+  border: 3px solid var(--paper);
+  aspect-ratio: 3 / 4;
+}
+
+.home-gallery__item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.6) contrast(1.1);
+  transition:
+    transform 0.6s var(--ease-out),
+    filter 0.4s;
+}
+
+.home-gallery__item a:hover img {
+  transform: scale(1.08);
+  filter: none;
+}
+
+@media (max-width: 760px) {
+  .home-gallery__strip {
+    grid-template-columns: repeat(3, 1fr);
+  }
+
+  .home-gallery__item:nth-child(n + 4) {
+    display: none;
+  }
+}

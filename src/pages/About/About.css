@@ -1,0 +1,124 @@
+.about__intro,
+.about__outro {
+  display: grid;
+  grid-template-columns: 1.15fr 1fr;
+  align-items: center;
+  gap: clamp(2rem, 6vw, 5rem);
+}
+
+.about__outro {
+  grid-template-columns: 1.4fr 1fr;
+}
+
+.about__boss {
+  position: relative;
+}
+
+.about__boss img {
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  object-fit: cover;
+  border: 3px solid var(--paper);
+  box-shadow: 14px 14px 0 var(--cyan);
+}
+
+.about__caption {
+  position: absolute;
+  right: -0.5rem;
+  bottom: -1.25rem;
+  padding: 0.4rem 0.9rem;
+  background: var(--pink);
+  color: var(--ink);
+  font-size: var(--step-1);
+  transform: rotate(-4deg);
+  box-shadow: 4px 4px 0 var(--ink);
+}
+
+.about__copy p {
+  color: var(--paper-dim);
+  font-size: var(--step-1);
+  line-height: 1.55;
+}
+
+.about__copy p + p {
+  margin-top: 1.25rem;
+}
+
+.about__copy .about__big {
+  font-family: var(--font-display);
+  font-size: var(--step-3);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--paper);
+  margin-bottom: 1.5rem;
+}
+
+/* Polaroid wall */
+.about__legends {
+  background:
+    radial-gradient(50% 60% at 50% 50%, rgb(255 79 110 / 0.16), transparent 70%),
+    var(--ink-2);
+  border-block: 1px solid var(--line);
+}
+
+.about__wall {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: clamp(1rem, 3vw, 2.5rem);
+  list-style: none;
+  padding: 0;
+  margin-top: clamp(2.5rem, 5vw, 4rem);
+}
+
+.about__wall li {
+  padding: 0.75rem 0.75rem 2.75rem;
+  background: var(--paper);
+  box-shadow: 0 18px 40px rgb(0 0 0 / 0.45);
+  rotate: var(--r);
+  transition: rotate 0.4s var(--ease-out), scale 0.4s var(--ease-out);
+}
+
+.about__wall li:hover {
+  rotate: 0deg;
+  scale: 1.04;
+  z-index: 1;
+}
+
+.about__wall img {
+  width: 100%;
+  aspect-ratio: 1;
+  object-fit: cover;
+}
+
+.about__quote {
+  margin-block: 2rem 2.25rem;
+  font-size: var(--step-3);
+}
+
+.about__quote span {
+  color: var(--pink);
+}
+
+.about__pie img {
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  object-fit: cover;
+  border-radius: 50% 50% var(--radius) var(--radius);
+  border: 3px solid var(--paper);
+  box-shadow: -14px 14px 0 var(--pink);
+}
+
+@media (max-width: 860px) {
+  .about__intro,
+  .about__outro {
+    grid-template-columns: 1fr;
+  }
+
+  .about__wall {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .about__pie {
+    max-width: 420px;
+  }
+}

@@ -1,81 +1,75 @@
-import React, {useState, useEffect} from 'react'
-import { Link } from 'react-router-dom'
-import Logo from '../../images/logo-white.png'
-import { FaHamburger } from "react-icons/fa";
-import { Button } from '../Button'
-import { IoCloseSharp } from "react-icons/io5";
+import { useEffect, useState } from 'react';
+import { Link, NavLink, useLocation } from 'react-router-dom';
+import { navLinks } from '../../data/site';
+import logo from '../../assets/brand/logo-colour.webp';
 import './Navbar.css';
 
+export default function Navbar() {
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
+  const { pathname } = useLocation();
 
-function Navbar() {
+  // Close the mobile menu whenever the route changes
+  useEffect(() => setOpen(false), [pathname]);
 
-    const [click, setClick] = useState(false)
-    const [button, setButton] = useState(true)
-    const handleClick = () => setClick(!click);
-    const closeMobileMenu = () => setClick(false);
+  // Solid background once the page is scrolled
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 24);
+    onScroll();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => window.removeEventListener('scroll', onScroll);
+  }, []);
 
-    const showButton = () => {
-        if (window.innerWidth <= 960) {
-            setButton(false);
-        } else {
-            setButton(true);
-        }
+  // Lock page scroll + allow Escape to close while the mobile menu is open
+  useEffect(() => {
+    if (!open) return undefined;
+    const onKey = (e) => e.key === 'Escape' && setOpen(false);
+    document.body.style.overflow = 'hidden';
+    window.addEventListener('keydown', onKey);
+    return () => {
+      document.body.style.overflow = '';
+      window.removeEventListener('keydown', onKey);
     };
-
-    useEffect(() => {
-        showButton();
-    } )
-
-    window.addEventListener('resize', showButton)
+  }, [open]);
 
   return (
-    <>
-    <nav className='navbar'>
-        <div className="navbar-container">
-            <Link to="/" className="navbar-logo" onClick={closeMobileMenu}>
-                <img className='pies-logo' src={Logo} alt="Rock and Roll Pies Logo" />
-            </Link>
-            <div className="menu-icon" onClick={handleClick}>
-            {click ? <IoCloseSharp /> : <FaHamburger />}
-            </div>
-            <ul className={click ? 'nav-menu active' : 'nav-menu'}>
-                <li className='nav-item'>
-                    <Link to='/' className='nav-links' onClick={closeMobileMenu}>
-                        Home
-                    </Link>
-                </li>
-                <li className='nav-item'>
-                    <Link to='/about' className='nav-links' onClick={closeMobileMenu}>
-                        About
-                    </Link>
-                    </li>
-                    <li className='nav-item'>
-                    <Link to='/events' className='nav-links' onClick={closeMobileMenu}>
-                        Events
-                    </Link>
-                    </li>
-                    <li className='nav-item'>
-                    <Link to='/socials' className='nav-links' onClick={closeMobileMenu}>
-                        Follow us
-                    </Link>
-                </li>
-                <li className='nav-item'>
-                    <Link to='/gallery' className='nav-links' onClick={closeMobileMenu}>
-                        Gallery
-                    </Link>
-                </li>
-                <li className='nav-item'>
-                    <Link to='/contact' className='nav-links-mobile' onClick={closeMobileMenu}>
-                        Contact
-                    </Link>
-                </li>
-            </ul>
-            {button && <Button to="/contact" buttonStyle='btn--outline'>Contact Us</Button>}
-            
-        </div>
-    </nav>
-    </>
-  )
-}
+    <header className={`nav ${scrolled ? 'nav--solid' : ''} ${open ? 'nav--open' : ''}`}>
+      <div className="nav__inner container">
+        <Link to="/" className="nav__brand" aria-label="Rock 'n' Roll Pies, home">
+          <img src={logo} alt="" width="48" height="49" />
+          <span className="nav__wordmark">
+            Rock &apos;n&apos; Roll <span>Pies</span>
+          </span>
+        </Link>
 
-export default Navbar
+        <nav aria-label="Main">
+          <ul id="nav-menu" className={`nav__menu ${open ? 'is-open' : ''}`}>
+            {navLinks.map((link, i) => (
+              <li key={link.to} style={{ '--i': i }}>
+                <NavLink to={link.to} end={link.to === '/'} className="nav__link">
+                  {link.label}
+                </NavLink>
+              </li>
+            ))}
+            <li className="nav__cta" style={{ '--i': navLinks.length }}>
+              <Link to="/contact" className="btn btn--small">
+                Book us
+              </Link>
+            </li>
+          </ul>
+        </nav>
+
+        <button
+          type="button"
+          className={`nav__toggle ${open ? 'is-open' : ''}`}
+          aria-expanded={open}
+          aria-controls="nav-menu"
+          onClick={() => setOpen((o) => !o)}
+        >
+          <span className="visually-hidden">{open ? 'Close menu' : 'Open menu'}</span>
+          <span className="nav__burger" aria-hidden="true" />
+        </button>
+      </div>
+    </header>
+  );
+}

@@ -1,0 +1,57 @@
+.socials__grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: start;
+}
+
+.socials__card {
+  display: flex;
+  flex-direction: column;
+  gap: 1.25rem;
+  padding: clamp(1.25rem, 3vw, 2rem);
+  background: var(--ink-2);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.socials__card .btn {
+  align-self: flex-start;
+}
+
+.socials__head {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-size: var(--step-2);
+  color: var(--pink);
+}
+
+.socials__head h2 {
+  font-size: var(--step-2);
+  color: var(--paper);
+}
+
+.socials__embed {
+  border-radius: var(--radius);
+  overflow: hidden;
+}
+
+.socials__embed--insta {
+  display: flex;
+  justify-content: center;
+  background: #fff;
+  min-height: 480px;
+}
+
+.socials__embed--spotify iframe {
+  width: 100%;
+  height: 560px;
+  border: 0;
+}
+
+@media (max-width: 860px) {
+  .socials__grid {
+    grid-template-columns: 1fr;
+  }
+}

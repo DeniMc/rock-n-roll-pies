@@ -1,0 +1,42 @@
+.status {
+  min-height: 100svh;
+  display: grid;
+  place-items: center;
+  padding-block: calc(var(--nav-h) + 3rem) 4rem;
+  text-align: center;
+  background:
+    radial-gradient(50% 50% at 50% 40%, rgb(255 79 110 / 0.25), transparent 70%),
+    var(--ink);
+}
+
+.status__inner {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.status__logo {
+  width: clamp(100px, 14vw, 140px);
+  height: auto;
+  margin-bottom: 1.5rem;
+  animation: wobble 3s ease-in-out infinite;
+}
+
+@keyframes wobble {
+  50% {
+    transform: rotate(-8deg) scale(1.05);
+  }
+}
+
+.status__heading {
+  font-size: var(--step-4);
+  max-width: 14ch;
+}
+
+.status__heading span {
+  color: var(--pink);
+}
+
+.status .lede {
+  margin-block: 1.5rem 2.25rem;
+}
