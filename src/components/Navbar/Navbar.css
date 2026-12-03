@@ -1,0 +1,167 @@
+
+.navbar {
+    background: linear-gradient(90deg, rgb(28, 27, 27) 0%, rgb(26, 23, 23) 100%);
+    height: 100px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 1.2rem;
+    position: sticky;
+    top: 0;
+    z-index: 999;
+  }
+  
+  .navbar-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100px;
+    max-width: 1500px;
+  }
+  
+  .navbar-logo {
+    
+    justify-self: start;
+    cursor: pointer;
+    text-decoration: none;
+    font-size: 2rem;
+    display: flex;
+    align-items: center;
+    position: absolute;
+    left: 5%;
+  }
+  
+  
+  
+  .nav-menu {
+    display: grid;
+    grid-template-columns: repeat(6, auto);
+    grid-gap: 10px;
+    list-style: none;
+    text-align: center;
+    width: 60vw;
+    justify-content: end;
+    margin-right: 2rem;
+  }
+  
+  .nav-item {
+    height: 100px;
+  }
+  
+  .nav-links {
+    color: rgb(254, 114, 114);
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    padding: 0.5rem 1rem;
+    height: 100%;
+  }
+  
+  .nav-links:hover {
+    border-bottom: 4px solid rgb(254, 114, 114);
+    transition: all 0.2s ease-out;
+  }
+  
+ 
+  
+  .nav-links-mobile {
+    display: none;
+  }
+  
+  .menu-icon {
+    display: none;
+  }
+  
+  @media screen and (max-width: 960px) {
+    .NavbarItems {
+      position: relative;
+    }
+  
+    .nav-menu {
+      display: flex;
+      flex-direction: column;
+      width: 100%;
+      height: 90vh;
+      position: absolute;
+      top: 100px;
+      left: -100%;
+      opacity: 1; 
+      transition: all 0.5s ease;
+    }
+  
+    .nav-menu.active {
+      
+      /* background: url(../../images/pies-2.jpg);  
+      background-size: cover;
+      background-position: center;
+      background-repeat: no-repeat; */
+     background: rgb(36, 34, 34);
+      left: 0;
+      opacity: 1;
+      transition: all 0.5s ease;
+      z-index: 1;
+    }
+  
+    .nav-links {
+      text-align: center;
+      /* padding: 2rem; */
+  
+      width: 100%;
+      display: table;
+    }
+  
+    .nav-links:hover {
+      background-color: rgb(254, 114, 114);
+      color: #242424;
+      border-radius: 0;
+    }
+  
+    .navbar-logo {
+      position: absolute;
+      top: 0;
+      left: 5%;
+      
+    }
+  
+    .menu-icon {
+      display: block;
+      position: absolute;
+      color: rgb(254, 114, 114);
+      top: 0;
+      right: 0;
+      transform: translate(-100%, 60%);
+      font-size: 2.2rem;
+      cursor: pointer;
+    }
+  
+    
+  
+    .nav-links-mobile {
+      display: block;
+      text-align: center;
+      margin: 2rem auto;
+      border-radius: 4px;
+      width: 80%;
+      text-decoration: none;
+      font-size: 1.5rem;
+      background-color: transparent;
+      color: rgb(254, 114, 114);
+      padding: 14px 20px;
+      border: 1px solid rgb(254, 114, 114);
+      transition: all 0.3s ease-out;
+    }
+  
+    .nav-links-mobile:hover {
+      background: rgb(254, 114, 114);
+      color: #242424;
+      transition: 250ms;
+    }
+  }
+
+.pies-logo {
+    max-width: 100px;
+    max-height: 100px;
+    border-radius: 13px;
+    /* background-color: rgb(254, 114, 114); */
+    opacity: 0.9;
+}

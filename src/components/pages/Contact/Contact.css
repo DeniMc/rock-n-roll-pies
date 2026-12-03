@@ -1,0 +1,9 @@
+  
+  .contact {
+    background-image: url('../../../images/pies-2.jpg');
+    background-position: center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    color: #fff;
+    font-size: 100px;
+  }
