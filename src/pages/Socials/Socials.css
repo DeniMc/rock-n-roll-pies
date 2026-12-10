@@ -2,7 +2,8 @@
   display: grid;
   grid-template-columns: repeat(2, 1fr);
   gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: start;
+  /* Cards share a row height: Instagram's embed sets it, Spotify stretches to match */
+  align-items: stretch;
 }
 
 .socials__card {
@@ -17,6 +18,7 @@
 
 .socials__card .btn {
   align-self: flex-start;
+  margin-top: auto;
 }
 
 .socials__head {
@@ -44,14 +46,30 @@
   min-height: 480px;
 }
 
+.socials__embed--spotify {
+  display: flex;
+  flex: 1;
+  min-height: 560px;
+}
+
 .socials__embed--spotify iframe {
   width: 100%;
-  height: 560px;
+  min-height: 100%;
+  flex: 1;
   border: 0;
 }
 
 @media (max-width: 860px) {
   .socials__grid {
     grid-template-columns: 1fr;
+  }
+
+  /* Stacked on mobile, so no need to match heights */
+  .socials__embed--spotify {
+    flex: none;
+  }
+
+  .socials__embed--spotify iframe {
+    height: 560px;
   }
 }
