@@ -89,7 +89,12 @@ export default function Footer() {
         <small>
           © {new Date().getFullYear()} {site.name}. All rights reserved.
         </small>
-        <small>Baked loud in {site.city}.</small>
+        <small>
+          Baked loud in {site.city} · Website built by{' '}
+          <a className="footer__credit" href="https://www.denimcdesigns.com" target="_blank" rel="noreferrer">
+            www.denimcdesigns.com
+          </a>
+        </small>
       </div>
     </footer>
   );
